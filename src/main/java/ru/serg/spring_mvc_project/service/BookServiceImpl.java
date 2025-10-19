@@ -1,5 +1,6 @@
 package ru.serg.spring_mvc_project.service;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
@@ -9,14 +10,10 @@ import ru.serg.spring_mvc_project.model.Book;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class BookServiceImpl implements BookService {
 
-    private BookDao bookDao;
-
-    @Autowired
-    public BookServiceImpl(@Qualifier("bookDaoImpl") BookDao bookDao) {
-        this.bookDao = bookDao;
-    }
+    private final BookDao bookDao;
 
     @Override
     public List<Book> getAllBooks() {
